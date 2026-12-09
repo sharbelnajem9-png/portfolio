@@ -52,7 +52,8 @@ var T = {
     consent: 'קראתי את <a data-legal="privacy">מדיניות הפרטיות</a> ומסכים/ה לשמירת הפרטים שלי לצורך יצירת קשר חוזר.',
     send: 'שלח', consentAlert: 'יש לאשר את מדיניות הפרטיות לפני שליחה',
     mkt: 'אשמח לקבל מדי פעם תוכן ועדכונים בוואטסאפ או במייל. לא חובה, ואפשר להסיר בכל רגע.',
-    privacyNote: 'הפרטים נשלחים אליי במייל ונשמרים מוצפנים בלוח הלידים שלי. <a data-legal="privacy">כל הפרטים במדיניות הפרטיות</a>.',
+    privacyNote: 'אין חובה לפי חוק למסור את הפרטים. הם ישמשו רק כדי לחזור אליך, ונשלחים אליי במייל. <a data-legal="privacy">כל הפרטים במדיניות הפרטיות</a>.',
+    skip: 'דלג לתוכן',
     tyTitle: 'נשלח, תודה!', tyText: 'קיבלתי את הפרטים. חוזר אליכם בוואטסאפ תוך 24 שעות. בינתיים מוזמנים לצפות בעבודות שלי, או לפנות אליי ישירות:', tyWork: 'לתיק העבודות', tyWa: 'שלח וואטסאפ',
     copyright: '© 2026 שרבל נג׳ם. כל הזכויות שמורות.', lAccess: 'נגישות', lPrivacy: 'מדיניות פרטיות', lTerms: 'תנאי שימוש',
     lang: 'EN', langLabel: 'Switch to English', themeLabel: 'מצב בהיר או כהה', close: 'סגירה'
@@ -97,7 +98,8 @@ var T = {
     consent: 'I have read the <a data-legal="privacy">privacy policy</a> and agree to my details being stored for the purpose of follow-up contact.',
     send: 'Send', consentAlert: 'Please accept the privacy policy before sending',
     mkt: 'Send me occasional content and updates on WhatsApp or email. Optional, and you can unsubscribe anytime.',
-    privacyNote: 'Your details are emailed to me and stored encrypted in my lead board. <a data-legal="privacy">Full details in the privacy policy</a>.',
+    privacyNote: 'You are not legally required to provide these details. They are used only to get back to you, and are sent to me by email. <a data-legal="privacy">Full details in the privacy policy</a>.',
+    skip: 'Skip to content',
     tyTitle: 'Sent. Thanks!', tyText: "Got your details. I'll reach out on WhatsApp within 24 hours. Meanwhile, feel free to browse my work, or reach me directly:", tyWork: 'My portfolio', tyWa: 'Send a WhatsApp',
     copyright: '© 2026 Sharbel Najem. All rights reserved.', lAccess: 'Accessibility', lPrivacy: 'Privacy Policy', lTerms: 'Terms of Use',
     lang: 'עב', langLabel: 'עברו לעברית', themeLabel: 'Light or dark mode', close: 'Close'
@@ -500,7 +502,10 @@ async function fetchPublicKey(){
     return await SNCrypto.importPublicKey(j.publicJwk);
   } catch (e) { return null; }
 }
+// האחסון בענן (Pantry) נמחק ב-2026-11-26. עד שיהיה בית חדש ללידים, הם מגיעים רק במייל - ולא פונים לשירות שלא קיים
+var CLOUD_LEADS = false;
 async function saveLeadToCloud(lead){
+  if (!CLOUD_LEADS) return;
   try {
     // רק מוצפן: הענן הזה נגיש לכל מי שיודע את הכתובת. בלי מפתח ציבורי (או אם ההצפנה נכשלה) לא שולחים לשם בכלל - הפנייה עדיין מגיעה במייל
     var publicKey = await fetchPublicKey(); if (!publicKey) { console.warn('no public key - lead not stored in the cloud (email still sent)'); return; }
@@ -521,7 +526,7 @@ async function submitForm(e){
   var lead = {
     id: Date.now(), name: data.get('name') || '', phone: data.get('phone') || '', email: (data.get('email') || '').trim(), about: data.get('about') || '',
     budget: '—', source: ATTR_LABEL, date: new Date().toISOString(), status: 'new', notes: '',
-    consent: { given: true, marketing: !!data.get('mkt'), ts: new Date().toISOString(), policy_version: '2026-11-25' }
+    consent: { given: true, marketing: !!data.get('mkt'), ts: new Date().toISOString(), policy_version: '2026-12-09' }
   };
   try { var existing = JSON.parse(localStorage.getItem(LEADS_KEY) || '[]'); existing.unshift(lead); localStorage.setItem(LEADS_KEY, JSON.stringify(existing)); } catch (err) { console.warn('localStorage save failed', err); }
   saveLeadToCloud(lead);

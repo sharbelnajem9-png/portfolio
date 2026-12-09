@@ -147,6 +147,7 @@ html.has-art .gate-bg{background:transparent}
 .nav__menu{display:none}
 .sheet{position:fixed;top:calc(env(safe-area-inset-top,0px) + 76px);left:12px;right:12px;z-index:59;border-radius:24px;padding:10px;display:flex;flex-direction:column;opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .35s var(--ease),transform .45s var(--ease)}
 .sheet.is-open{opacity:1;transform:none;pointer-events:auto}
+.sheet:not(.is-open){visibility:hidden;transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s linear .35s}   /* סגור = מוסתר גם מהמקלדת ומקוראי מסך, לא רק שקוף */
 .sheet a{padding:14px 18px;border-radius:14px;text-decoration:none;font-size:20px;font-weight:600}
 .sheet a:hover{background:rgba(var(--fg),.08)}
 @media (max-width:1080px){.nav__links{display:none}.nav__menu{display:flex}}

@@ -135,6 +135,9 @@ html[lang="he"] .lp-case__big.he{font-family:'Noto Sans Hebrew',var(--f-he)}
 .lp-sub{margin-bottom:22px!important}
 .lp-btn-blue{background:var(--blue);color:#fff}
 section[id]{scroll-margin-top:84px}
+/* דלג לתוכן: מוסתר, ומופיע רק כשמגיעים אליו במקלדת */
+.skip-link{position:fixed;top:10px;inset-inline-start:10px;z-index:200;padding:12px 18px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;transform:translateY(-200%);transition:transform .2s}
+.skip-link:focus{transform:none}
 
 /* ---------- הלוגו בפתיחה: גדול, עם זוהר רך ---------- */
 .lp-logo{width:clamp(104px,10vw,150px);height:auto;filter:drop-shadow(0 0 22px rgba(201,207,217,.35));margin-bottom:4px}
