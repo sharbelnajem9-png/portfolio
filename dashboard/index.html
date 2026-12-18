@@ -5,23 +5,37 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>מרכז השליטה</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="מרכז השליטה">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#000000">
-<link rel="apple-touch-icon" href="/logo.png">
-<link rel="icon" href="/logo-240.png">
-<meta http-equiv="refresh" content="0; url=https://claude.ai/artifact/7jHgj8cAo33aBN4QXKkQ4c">
+<link rel="apple-touch-icon" href="/dashboard/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/dashboard/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/dashboard/icon-192.png">
+<link rel="manifest" href="/dashboard/manifest.webmanifest">
 <style>
-  html,body{margin:0;height:100%;background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Heebo",system-ui,sans-serif}
-  main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
-  img{width:72px;height:72px;opacity:.95}
-  a{color:#0A84FF;font-size:18px;text-decoration:none}
+  :root{color-scheme:dark}
+  html,body{margin:0;min-height:100%;background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Heebo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:32px 24px;text-align:center;box-sizing:border-box}
+  .logo{width:96px;height:96px;border-radius:22px;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+  h1{margin:0;font-size:30px;font-weight:700}
+  .open{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;background:#0A84FF;color:#fff;font-size:18px;font-weight:600;text-decoration:none}
+  .how{max-width:340px;color:rgba(235,235,245,.66);font-size:17px;line-height:1.55}
+  .how b{color:#fff;font-weight:600}
 </style>
 </head>
 <body>
 <main>
-  <img src="/logo-240.png" alt="">
-  <a href="https://claude.ai/artifact/7jHgj8cAo33aBN4QXKkQ4c">פותח את מרכז השליטה</a>
+  <img class="logo" src="/dashboard/icon-512.png" alt="הלוגו של שרבל נג'ם">
+  <h1>מרכז השליטה</h1>
+  <a class="open" id="open" href="https://claude.ai/artifact/7jHgj8cAo33aBN4QXKkQ4c">פתיחה</a>
+  <p class="how" id="how">לשמור כאפליקציה בטלפון: בספארי לוחצים <b>שיתוף</b> ואז <b>הוספה למסך הבית</b>. האייקון יהיה הלוגו שלך.</p>
 </main>
-<script>location.replace("https://claude.ai/artifact/7jHgj8cAo33aBN4QXKkQ4c");</script>
+<script>
+  /* opened from the home-screen icon: go straight to the control center */
+  var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || /[?&]app=1/.test(location.search);
+  if (standalone) { document.getElementById("how").textContent = "פותח את מרכז השליטה..."; location.replace("https://claude.ai/artifact/7jHgj8cAo33aBN4QXKkQ4c"); }
+</script>
 </body>
 </html>
